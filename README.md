@@ -2,10 +2,15 @@
 
 Aplicativo Android nativo em Kotlin + Jetpack Compose.
 
-## Estado atual
-Esta é a primeira base instalável do projeto: interface de chat, seleção de áreas de trabalho e fluxo local de demonstração. **Ainda não é uma IA conectada**. A integração real exige um backend seguro; não coloque chaves de API dentro do APK.
+## Recursos
+
+- MEGA BRAIN em modo local de demonstração.
+- **A Grande Aventura da Família**, jogo incorporado ao aplicativo.
+- O jogo é carregado de `app/src/main/assets` e funciona sem internet.
+- Personagens da família com sprites desenhados no próprio jogo: duas meninas, pai e mãe, com as características definidas no projeto.
 
 ## Gerar APK automaticamente
+
 O GitHub Actions executa o workflow em `.github/workflows/android-apk.yml` a cada push na branch `main`, ou manualmente pela aba **Actions**.
 
 Quando a execução terminar com sucesso:
@@ -15,6 +20,7 @@ Quando a execução terminar com sucesso:
 4. Extraia o ZIP e instale `app-debug.apk` no Android. Talvez seja necessário permitir instalação pelo navegador/gerenciador de arquivos.
 
 ## Requisitos técnicos
+
 - Android Studio / Android Gradle Plugin 8.7.3
 - JDK 17
 - Gradle 8.9
