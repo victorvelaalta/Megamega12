@@ -1,5 +1,6 @@
 package com.megabrain.app
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -13,6 +14,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -27,9 +29,10 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun MegaBrainApp() {
+    val context = LocalContext.current
     val messages = remember {
         mutableStateListOf(
-            Message("Olá! Eu sou o MEGA BRAIN. Posso ajudar a organizar ideias, planejar projetos, estudar e criar soluções.\n\nEsta versão inicial funciona em modo local de demonstração.", false)
+            Message("Olá! Eu sou o MEGA BRAIN. Posso ajudar a organizar ideias, planejar projetos, estudar e criar soluções.\\n\\nEsta versão inicial funciona em modo local de demonstração.", false)
         )
     }
     var input by remember { mutableStateOf("") }
@@ -45,6 +48,11 @@ private fun MegaBrainApp() {
                 Text("MEGA BRAIN", style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.ExtraBold, color = Color(0xFFE8E9FF))
                 Text("Seu centro de inteligência e criação", color = Color(0xFF9AA5C2))
+                Spacer(Modifier.height(10.dp))
+                Button(onClick = { context.startActivity(Intent(context, GameActivity::class.java)) },
+                    modifier = Modifier.fillMaxWidth()) {
+                    Text("🎮  JOGAR — A GRANDE AVENTURA DA FAMÍLIA")
+                }
                 Spacer(Modifier.height(14.dp))
                 Text("MODO DE TRABALHO", color = Color(0xFF9AA5C2), style = MaterialTheme.typography.labelSmall)
                 var expanded by remember { mutableStateOf(false) }
@@ -88,7 +96,7 @@ private fun MegaBrainApp() {
                         if (prompt.isNotEmpty()) {
                             messages.add(Message(prompt, true))
                             messages.add(Message(
-                                "Recebi sua solicitação no modo $mode.\n\nEsta compilação é a base inicial do MEGA BRAIN e ainda não está conectada a um serviço de IA. Para gerar respostas inteligentes reais, será necessário configurar um backend seguro e uma chave de API no servidor.",
+                                "Recebi sua solicitação no modo $mode.\\n\\nEsta compilação é a base inicial do MEGA BRAIN e ainda não está conectada a um serviço de IA. Para gerar respostas inteligentes reais, será necessário configurar um backend seguro e uma chave de API no servidor.",
                                 false
                             ))
                             input = ""
@@ -96,7 +104,7 @@ private fun MegaBrainApp() {
                     }) { Text("Enviar") }
                 }
                 Spacer(Modifier.height(4.dp))
-                Text("Versão 1.0 • Modo local", color = Color(0xFF78839F), style = MaterialTheme.typography.labelSmall)
+                Text("Versão 1.1 • Jogo offline incluído", color = Color(0xFF78839F), style = MaterialTheme.typography.labelSmall)
             }
         }
     }
